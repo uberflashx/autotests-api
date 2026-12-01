@@ -1,6 +1,5 @@
 import pytest
 from pydantic import BaseModel, EmailStr
-from clients.authentication.authentication_client import get_authentication_client, AuthenticationClient
 from clients.private_http_builder import AuthenticationUserSchema
 from clients.users.private_users_client import get_private_users_client, PrivateUsersClient
 from clients.users.public_users_client import get_public_users_client, PublicUsersClient
@@ -24,11 +23,6 @@ class UserFixture(BaseModel):
     @property
     def authentication_user(self) -> AuthenticationUserSchema:
         return self.authentication_user
-
-
-@pytest.fixture
-def authentication_client() -> AuthenticationClient:
-    return get_authentication_client()
 
 
 @pytest.fixture
