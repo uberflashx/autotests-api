@@ -60,8 +60,8 @@ def assert_create_course_response(request: CreateCourseRequestSchema, response: 
     """
     Проверяет, что ответ на создание курса соответствует данным из запроса.
 
-    :param request: Исходный запрос на обновление курса.
-    :param response: Ответ API с обновленными данными курса.
+    :param request: Исходный запрос на создание курса.
+    :param response: Ответ API с данными созданного курса.
     :raises AssertionError: Если хотя бы одно поле не совпадает.
     """
     assert_equal(response.course.title, request.title, "title")

@@ -1,6 +1,7 @@
 from pydantic import BaseModel, Field, ConfigDict
 from tools.fakers import fake
 
+
 class ExerciseSchema(BaseModel):
     """
     Описание структуры задания.
@@ -16,17 +17,27 @@ class ExerciseSchema(BaseModel):
     description: str
     estimated_time: str = Field(alias="estimatedTime")
 
+
 class GetExercisesResponseSchema(BaseModel):
     """
     Описание структуры ответа получения списка заданий.
     """
     exercises: list[ExerciseSchema]
 
-class ExerciseResponseSchema(BaseModel):
+
+class CreateExerciseResponseSchema(BaseModel):
     """
-    Описание структуры ответа создания, получения или обновления задания.
+    Описание структуры ответа создания задания.
     """
     exercise: ExerciseSchema
+
+
+class ExerciseResponseSchema(BaseModel):
+    """
+    Описание структуры ответа получения или обновления задания.
+    """
+    exercise: ExerciseSchema
+
 
 class GetExercisesQuerySchema(BaseModel):
     """
@@ -35,6 +46,7 @@ class GetExercisesQuerySchema(BaseModel):
     model_config = ConfigDict(populate_by_name=True)
 
     course_id: str = Field(alias="courseId")
+
 
 class CreateExerciseRequestSchema(BaseModel):
     """
@@ -49,6 +61,7 @@ class CreateExerciseRequestSchema(BaseModel):
     order_index: int = Field(alias="orderIndex", default_factory=fake.integer)
     description: str = Field(default_factory=fake.text)
     estimated_time: str = Field(alias="estimatedTime", default_factory=fake.estimated_time)
+
 
 class UpdateExerciseRequestSchema(BaseModel):
     """
