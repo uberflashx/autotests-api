@@ -3,7 +3,7 @@ from clients.exercises.exercises_schema import CreateExerciseRequestSchema, Crea
 from tools.assertions.base import assert_equal
 
 
-def assert_exercise(expected: ExerciseSchema, actual: ExerciseSchema):
+def assert_exercise(actual: ExerciseSchema, expected: ExerciseSchema):
     """
     Проверяет, что фактические данные задания соответствуют ожидаемым.
 
