@@ -25,6 +25,13 @@ class GetExercisesResponseSchema(BaseModel):
     exercises: list[ExerciseSchema]
 
 
+class GetExerciseResponseSchema(BaseModel):
+    """
+    Описание структуры ответа получения задания.
+    """
+    exercise: ExerciseSchema
+
+
 class CreateExerciseResponseSchema(BaseModel):
     """
     Описание структуры ответа создания задания.
@@ -34,7 +41,7 @@ class CreateExerciseResponseSchema(BaseModel):
 
 class ExerciseResponseSchema(BaseModel):
     """
-    Описание структуры ответа получения или обновления задания.
+    Описание структуры ответа обновления задания.
     """
     exercise: ExerciseSchema
 
