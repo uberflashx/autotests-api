@@ -39,7 +39,7 @@ class CreateExerciseResponseSchema(BaseModel):
     exercise: ExerciseSchema
 
 
-class ExerciseResponseSchema(BaseModel):
+class UpdateExerciseResponseSchema(BaseModel):
     """
     Описание структуры ответа обновления задания.
     """
